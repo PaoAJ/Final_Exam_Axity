@@ -1,6 +1,7 @@
 package com.axity.rentavehiculos.service;
 
 import com.axity.rentavehiculos.dto.VehiculoCatalogoResponse;
+import com.axity.rentavehiculos.dto.VehiculoEstadoResponse;
 import com.axity.rentavehiculos.model.EstadoVehiculo;
 import com.axity.rentavehiculos.repository.VehiculoRepository;
 import org.springframework.stereotype.Service;
@@ -32,5 +33,6 @@ public class VehiculoService {
             ))
             .toList();
     }
-    
+
+
 }
