@@ -2,6 +2,6 @@ package com.axity.rentavehiculos.model;
 
 public enum EstadoVehiculo {
     DISPONIBLE,
-    OCUPADO,
+    RENTADO,
     MANTENIMIENTO
 }
