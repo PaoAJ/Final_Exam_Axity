@@ -254,6 +254,8 @@ Este endpoint finaliza una renta en estado `ACTIVA` y devuelve el campo de la ta
 
 - **Diseño Frontend:** Para el diseño de del front me inspire en una pagina de renta de automoviles: `https://www.uber.com/mx/en/r/cities/car-rentals/cuautitlan-izcalli-em-mx/`
 
+- **Contaseña para login:** username: `paola` password: `paola123`
+
 ---
 
 ## Solución de Problemas Comunes
@@ -281,3 +283,4 @@ docker compose up -d
 ```bash
 chmod +x backend/mvnw
 ```
+
