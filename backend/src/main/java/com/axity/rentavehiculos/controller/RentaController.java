@@ -1,5 +1,6 @@
 package com.axity.rentavehiculos.controller;
 
+import com.axity.rentavehiculos.dto.FinalizarRentaResponse;
 import com.axity.rentavehiculos.dto.InsertarRentaRequest;
 import com.axity.rentavehiculos.dto.RentaResponse;
 import com.axity.rentavehiculos.service.RentaService;
@@ -21,5 +22,10 @@ public class RentaController {
     @PostMapping
     public ResponseEntity<RentaResponse> crear(@Valid @RequestBody InsertarRentaRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(rentaService.insertarRenta(request));
+    }
+
+    @PatchMapping("/{id}/finalizar")
+    public ResponseEntity<FinalizarRentaResponse> finalizar(@PathVariable Long id) {
+        return ResponseEntity.ok(rentaService.finalizarRenta(id));
     }
 }
