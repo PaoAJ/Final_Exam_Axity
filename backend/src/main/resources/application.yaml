@@ -14,9 +14,10 @@ spring:
       hibernate:
         format_sql: true
 
-jwt:
-  secret: ${JWT_SECRET:clave-secreta-super-larga-minimo-256-bits-para-hs256-2026}
-  expiration-ms: 3600000  
+security:
+  jwt:
+    secret-key: ${JWT_SECRET_KEY:Y2xhdmUtc2VjcmV0YS1tdXktc2VndXJhLXBhcmEtZGVzYXJyb2xsby1yZW50YWdvLTIwMjY=}
+    expiration-ms: 3600000  
 
 logging:
   level:
