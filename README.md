@@ -54,6 +54,8 @@ Final_Exam_Axity/
 │   ├── init.sql             # DDL de tablas, restricciones CHECK e índices
 │   └── save_data.sql        # Datos semilla (categorías, vehículos, clientes, rentas, empleados)
 ├── frontend/                # Proyecto frontend (en desarrollo)
+│   ├── src/app/.            # Aplicacion web en Angular puerto 4200
+│   └── proxy.conf.json.     # Redirecciona /api. del localhost:8080
 └── README.md
 ```
 
@@ -66,6 +68,7 @@ Asegúrate de tener instalado en tu computadora:
 - **Git**
 - **Docker Desktop** (o Docker Engine + Docker Compose)
 - **JDK 21** (`java -version`)
+- **Node.js (LTS)** y **npm**
 - **Postman**, **Thunder Client** o `curl` para probar los endpoints
 
 > No es necesario instalar Maven de forma global; el proyecto incluye el **Maven Wrapper** (`./mvnw` en macOS/Linux y `mvnw.cmd` en Windows).
@@ -127,6 +130,19 @@ Desde la raíz del proyecto, entra a `backend/` y arranca la aplicación:
   ```
 
 La API quedará escuchando en: **`http://localhost:8080`**
+
+### 4. Ejecutar el Frontend (Angular)
+
+En la terminal desde `frontend/` :
+
+- **macOS / Linux:**
+  ```bash
+    cd frontend
+    npm install
+    npx ng serve --proxy-config proxy.conf.json
+  ```
+
+Abre **`http://localhost:4200`** en tu navegador. El archivo `proxy.conf.json` redirige las llamadas `/api/...` al backend en `http://localhost:8080`
 
 ---
 
@@ -194,6 +210,39 @@ Registra una nueva renta dentro de una única transacción ACID (`@Transactional
 }
 ```
 
+###  3. Listar Clientes
+
+Lista todos los clientes ordenados alfabeticamente por nombre. Habia pensado antes usar solo el clienteId en la seleccion, pero no me gusto mucho la decision por lo que decidi crear el repository, el service y el controllador asi como dto para solo listar y que se vea en la interfaz el nombre del cliente.
+
+- **Método:** `GET`
+- **URL:** `http://localhost:8080/api/clientes`
+- **Respuesta esperada:** `200 OK`
+
+```bash
+curl http://localhost:8080/api/clientes
+```
+
+### 4. Finalizar una renta
+
+Este endpoint finaliza una renta en estado `ACTIVA` y devuelve el campo de la tabla vehiculo a `DISPONIBLE`
+
+- **Método:** `PATCH`
+- **URL:** `http://localhost:8080/api/rentas/{id_renta}/finalizar`
+- **Headers:** `Content-Type: application/json`
+- **Respuesta esperada:** `200 OK`
+
+#### Ejemplo de respuesta esperada
+
+```json
+{
+  "rentaId": 11,
+  "estadoRenta": "FINALIZADA",
+  "vehiculoId": 7,
+  "placa": "ABC-107-A",
+  "estadoVehiculo": "DISPONIBLE"
+}
+```
+
 ---
 
 ## Decisiones de Arquitectura Clave
@@ -202,6 +251,8 @@ Registra una nueva renta dentro de una única transacción ACID (`@Transactional
 - **Consistencia de `Persistence Context`:** Las consultas `@Modifying` en `VehiculoRepository` utilizan `clearAutomatically = true` para evitar lecturas desactualizadas en la caché de primer nivel de Hibernate tras un `UPDATE` JPQL.
 - **Cálculo monetario en servidor:** Tanto la `tarifa_diaria` como el `total` de la renta se calculan exclusivamente en el backend usando `BigDecimal` y se almacenan como instantánea (*snapshot*) en la tabla `rentas`.
 - **Integridad de esquema:** La aplicación usa `ddl-auto: validate` para garantizar que las entidades JPA coincidan estrictamente con `db/init.sql`.
+
+- **Diseño Frontend:** Para el diseño de del front me inspire en una pagina de renta de automoviles: `https://www.uber.com/mx/en/r/cities/car-rentals/cuautitlan-izcalli-em-mx/`
 
 ---
 
